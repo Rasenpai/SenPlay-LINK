@@ -1,277 +1,241 @@
-/* =============================================================
-   SenPlay — Link Page
-   Dark theme, pixel/8-bit brand title, card-style external links.
-   ============================================================= */
-
-@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
-
-/* -----------------------------------------------------------------------
-   Global reset + scrollbar
-   Ditaruh di luar .linkpage karena html/body & scrollbar tidak bisa
-   akses CSS variable yang di-scope ke .linkpage.
-   ----------------------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap");
 
 html {
-  background-color: #0d1017;
-  /* Firefox: thumb color, track color */
-  scrollbar-color: #4fe0c8 #141924;
-  scrollbar-width: thin;
+  scrollbar-color: #7c3aed #1b1830;
 }
-
 body {
   margin: 0;
-  padding: 0;
-  background-color: #0d1017;
 }
 
-/* Chrome, Edge, Safari */
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
-}
+.hub {
+  --page: #1b1830;
+  --dot: #6d4bc4;
+  --panel: #252525;
+  --text: #fff;
+  --purple: #7c3aed;
+  --yellow: #ffd23f;
 
-::-webkit-scrollbar-track {
-  background: #141924;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #4fe0c8;
-  border-radius: 999px;
-  border: 3px solid #141924;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: #9a8cf9;
-}
-
-.linkpage {
-  --font-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
-  --font-pixel: "Press Start 2P", "SFMono-Regular", monospace;
-  --color-bg: #0d1017;
-  --color-surface: #141924;
-  --color-text-primary: #eef0f6;
-  --color-text-secondary: #9aa2b8;
-  --color-text-muted: #69708a;
-  --color-accent: #4fe0c8;
-  --color-violet: #9a8cf9;
-  --color-border: rgba(255, 255, 255, 0.08);
-
-  position: relative;
   min-height: 100vh;
-  background-color: var(--color-bg);
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.06) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-  color: var(--color-text-primary);
-  padding: 4.5rem 1.5rem 5rem;
-  overflow: hidden;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
+  box-sizing: border-box;
+  padding: 2rem 1rem 3rem;
+  background:
+    radial-gradient(var(--dot) 1.5px, transparent 1.5px) 0 0 / 30px 30px,
+    var(--page);
+  color: var(--text);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+.hub--light {
+  --page: #efe9ff;
+  --dot: #b9a3f5;
+  --panel: #fff;
+  --text: #111;
+}
+.hub *,
+.hub *::before,
+.hub *::after {
+  box-sizing: border-box;
 }
 
-.linkpage__glow {
-  position: absolute;
-  top: -4rem;
-  left: 50%;
-  width: 40rem;
-  height: 40rem;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    circle,
-    rgba(79, 224, 200, 0.16) 0%,
-    rgba(154, 140, 249, 0.09) 45%,
-    transparent 72%
-  );
-  filter: blur(10px);
-  pointer-events: none;
-}
-
-.linkpage__container {
-  position: relative;
-  z-index: 1;
-  max-width: 30rem;
+.hub__panel {
+  max-width: 36rem;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  padding: 1.5rem;
+  background: var(--panel);
+  border: 4px solid #000;
+  box-shadow: 12px 12px 0 #000;
   text-align: center;
 }
 
-/* ------------------------------------------------------------- Avatar */
-
-.linkpage__avatar-ring {
-  width: 8.5rem;
-  height: 8.5rem;
-  border-radius: 999px;
-  padding: 3px;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-violet));
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.hub button {
+  font: inherit;
+  cursor: pointer;
 }
 
-.linkpage__avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  object-fit: cover;
-  border: 3px solid var(--color-bg);
+.hub__theme {
   display: block;
+  margin: 0 0 1rem auto;
+  padding: 0.4rem 0.9rem;
+  background: var(--yellow);
+  color: #000;
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  font-weight: 700 !important;
 }
 
-/* ------------------------------------------------------------- Brand */
+.hub__ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.7rem 0;
+  background: var(--purple);
+  color: #fff;
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0 #000;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.hub__ticker-track {
+  display: flex;
+  width: max-content;
+  animation: hub-scroll 22s linear infinite;
+}
+.hub__ticker span {
+  white-space: pre;
+}
+@keyframes hub-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
 
-.linkpage__brand {
+.hub__logo {
+  display: block;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 2rem auto 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #000;
+  box-shadow: 6px 6px 0 var(--purple);
+}
+
+.hub__title {
+  margin: 0;
+  font-size: clamp(2.25rem, 11vw, 3.25rem);
+  color: #fff;
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--purple);
+}
+.hub__tagline {
+  margin: 0.5rem 0 0;
+  font-weight: 700;
+}
+
+.hub__list {
+  list-style: none;
   margin: 1.5rem 0 0;
-  font-family: var(--font-pixel);
-  font-size: clamp(1.375rem, 6vw, 2.25rem);
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
-}
-
-.linkpage__badge {
-  margin: 0.875rem 0 0;
-  font-family: var(--font-pixel);
-  font-size: 0.625rem;
-  line-height: 1.8;
-  letter-spacing: 0.04em;
-  color: var(--color-text-primary);
-}
-
-.linkpage__desc {
-  margin: 1rem 0 0;
-  max-width: 24rem;
-  font-size: 0.875rem;
-  line-height: 1.7;
-  color: var(--color-text-secondary);
-}
-
-.linkpage__divider {
-  width: 100%;
-  height: 1px;
-  margin: 2rem 0 1.5rem;
-  background: var(--color-border);
-  border: none;
-}
-
-/* ------------------------------------------------------------- Links */
-
-.linkpage__list {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-}
-
-.linkpage__card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.125rem;
-  border-radius: 0.875rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  text-decoration: none;
+  padding: 1.5rem 0 0;
+  border-top: 4px solid #000;
   text-align: left;
-  transition:
-    border-color 0.15s ease,
-    transform 0.15s ease,
-    background-color 0.15s ease;
 }
 
-.linkpage__card:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-1px);
-  background: rgba(79, 224, 200, 0.05);
-}
-
-.linkpage__card:active {
-  transform: translateY(0);
-}
-
-.linkpage__card:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.linkpage__card-icon {
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.625rem;
+.hub__card {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: rgba(154, 140, 249, 0.12);
-  color: var(--color-violet);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-right: 0.9rem;
+  background: var(--purple);
+  color: #fff;
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 #000;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.hub__card:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 #000;
+}
+.hub__card--featured {
+  background: var(--yellow);
+  color: #000;
 }
 
-.linkpage__card-body {
+.hub__link {
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.linkpage__card-title {
-  display: block;
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
-}
-
-.linkpage__card-subtitle {
-  display: block;
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-}
-
-.linkpage__card-arrow {
-  flex: none;
-  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.625rem;
-  border: 1px solid var(--color-border);
-  color: var(--color-text-secondary);
-  transition:
-    border-color 0.15s ease,
-    color 0.15s ease,
-    transform 0.15s ease;
+  gap: 0.9rem;
+  padding: 1rem 0 1rem 0.9rem;
+  color: inherit;
+  text-decoration: none;
 }
 
-.linkpage__card:hover .linkpage__card-arrow {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-  transform: translate(2px, -2px);
+.hub__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.2);
 }
 
-/* ------------------------------------------------------------- Responsive */
+.hub__name {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.hub__note {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.hub__copy {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  color: inherit;
+  border: 3px solid #000;
+  border-radius: 0.6rem;
+}
+
+.hub a:focus-visible,
+.hub button:focus-visible {
+  outline: 3px solid #38e8ff;
+  outline-offset: 2px;
+}
+.hub__status {
+  min-height: 1.2em;
+  margin: 0;
+  font-weight: 700;
+}
 
 @media (max-width: 480px) {
-  .linkpage {
-    padding: 3.5rem 1.25rem 4rem;
+  .hub {
+    padding-inline: 0.75rem;
   }
-
-  .linkpage__avatar-ring {
-    width: 7rem;
-    height: 7rem;
+  .hub__panel {
+    padding: 1rem;
+    box-shadow: 7px 7px 0 #000;
   }
+}
 
-  .linkpage__card {
-    padding: 0.875rem 1rem;
+@media (prefers-reduced-motion: reduce) {
+  .hub__ticker-track {
+    animation: none;
+  }
+  .hub__card {
+    transition: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .hub__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .hub__link {
+    gap: 0.65rem;
+    padding-left: 0.65rem;
+  }
+  .hub__card {
+    padding-right: 0.65rem;
+  }
+  .hub__copy {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .hub__name {
+    font-size: 1rem;
+  }
+  .hub__note {
+    font-size: 0.8rem;
   }
 }
